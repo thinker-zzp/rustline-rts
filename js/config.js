@@ -1,0 +1,127 @@
+'use strict';
+
+window.RTS_CONFIG = {
+  TILE_SIZE: 40,
+  GRID_W: 45,
+  GRID_H: 30,
+  WORLD_W: 45 * 40, // 1800
+  WORLD_H: 30 * 40, // 1200
+
+  TEAMS: {
+    player: { id: 'player', color: '#4f9cf9', dark: '#1e4b85', light: '#93c5fd', accent: '#60a5fa' },
+    enemy:  { id: 'enemy',  color: '#ef5350', dark: '#8c2220', light: '#fca5a5', accent: '#f87171' },
+  },
+
+  DIFFICULTIES: {
+    easy:   { incomeMult: 0.85, thinkInterval: 2.2, waveSize: 4, buildDelay: 1.3 },
+    normal: { incomeMult: 1.05, thinkInterval: 1.3, waveSize: 6, buildDelay: 1.0 },
+    hard:   { incomeMult: 1.30, thinkInterval: 0.8, waveSize: 8, buildDelay: 0.75 },
+  },
+
+  DEFS: {
+    command: {
+      kind: 'building', nameZh: '指挥中心', nameEn: 'Command Center',
+      descZh: '基地核心 · 产建造车 · 基础产能', descEn: 'HQ · Builds Engineers · Base income',
+      cost: 0, hp: 1450, radius: 34, buildTime: 1, income: 8,
+      range: 200, damage: 16, fireRate: 0.9, projSpeed: 480, projType: 'laser',
+      produces: ['builder'],
+    },
+    extractor: {
+      kind: 'building', nameZh: '资源采集器', nameEn: 'Extractor',
+      descZh: '建在矿点 · 稳定产资金 (+$14/s)', descEn: 'Place on pool · Generates +$14/s',
+      cost: 200, hp: 460, radius: 22, buildTime: 5.5, income: 14,
+      upgradeCost: 300, upgradeIncome: 28, upgradeHp: 680,
+      needsPool: true,
+    },
+    factory: {
+      kind: 'building', nameZh: '陆军工厂', nameEn: 'Land Factory',
+      descZh: '生产轻坦、重坦与自行火炮', descEn: 'Trains Light/Heavy Tanks & Artillery',
+      cost: 340, hp: 780, radius: 30, buildTime: 7.5,
+      produces: ['lightTank', 'heavyTank', 'artillery'],
+    },
+    turret: {
+      kind: 'building', nameZh: '防御炮塔', nameEn: 'Defense Turret',
+      descZh: '双联装防线炮塔 · 压制敌军突击', descEn: 'Twin-gun perimeter defense turret',
+      cost: 220, hp: 540, radius: 19, buildTime: 5.0,
+      range: 245, damage: 22, fireRate: 0.62, projSpeed: 540, projType: 'shell',
+    },
+    builder: {
+      kind: 'unit', nameZh: '工程车', nameEn: 'Builder',
+      descZh: '建造建筑并自动维修附近友军', descEn: 'Constructs buildings & auto-repairs',
+      cost: 150, hp: 190, radius: 13, speed: 92, buildTime: 4.5,
+      repairRange: 95, repairRate: 24,
+      builds: ['extractor', 'factory', 'turret'],
+    },
+    lightTank: {
+      kind: 'unit', nameZh: '轻型坦克', nameEn: 'Light Tank',
+      descZh: '机动快速 · 侦察与侧翼骚扰', descEn: 'Fast & affordable · Raids & scouting',
+      cost: 140, hp: 195, radius: 13, speed: 96, buildTime: 3.8,
+      range: 175, damage: 18, fireRate: 0.85, projSpeed: 460, projType: 'shell',
+    },
+    heavyTank: {
+      kind: 'unit', nameZh: '重型坦克', nameEn: 'Heavy Tank',
+      descZh: '厚甲双炮 · 正面推进主力', descEn: 'Dual-barrel armor · Frontline pusher',
+      cost: 320, hp: 480, radius: 17, speed: 62, buildTime: 6.5,
+      range: 215, damage: 44, fireRate: 1.35, projSpeed: 430, projType: 'heavy',
+    },
+    artillery: {
+      kind: 'unit', nameZh: '自行火炮', nameEn: 'Artillery',
+      descZh: '超远射程范围溅射 · 拆塔利器', descEn: 'Long-range AoE splash · Anti-turret',
+      cost: 360, hp: 155, radius: 15, speed: 52, buildTime: 7.5,
+      range: 345, damage: 64, splash: 62, fireRate: 2.8, projSpeed: 270, projType: 'artillery',
+    },
+  },
+
+  I18N: {
+    zh: {
+      subtitle: '微型即时战略',
+      credits: '资金', units: '部队', time: '时间',
+      mapBridges: '双桥对峙', mapBasin: '矿坑盆地', mapCrossroads: '十字要道',
+      diffEasy: 'AI: 简单', diffNormal: 'AI: 标准', diffHard: 'AI: 困难',
+      pause: '暂停', resume: '继续', soundOn: '音效: 开', soundOff: '音效: 关', restart: '重开',
+      noSelection: '未选中单位', commands: '指令 / 建造', playAgain: '再来一局',
+      controlsHint: '左键点选或框选单位 · 右键移动/攻击/造矿 · Q 攻击移动 · E 停止 · WASD 或拖拽小地图平移视野 · 滚轮缩放',
+      attackMove: '攻击移动', attackMoveDesc: '沿途自动接敌',
+      stop: '停止', stopDesc: '取消当前行动',
+      upgrade: '升级 Mk.II', upgradeDesc: '产能翻倍至 +$28/s',
+      upgraded: '已满级 Mk.II',
+      rallyHint: '右键地图可设集结点',
+      placeMode: '左键放置：{name}（右键或 Esc 取消）',
+      attackMoveMode: '左键指定攻击移动目标（右键或 Esc 取消）',
+      needPool: '采集器必须建在金色矿点上',
+      blockedSpot: '该位置地形受阻，无法建造',
+      noCredits: '资金不足',
+      victoryKicker: 'MISSION COMPLETE', victoryTitle: '战役胜利', victoryDesc: '敌方指挥中心已被摧毁，防线全面告捷。',
+      defeatKicker: 'COMMAND LOST', defeatTitle: '防线失守', defeatDesc: '我方指挥中心被摧毁，调整战术再试一次。',
+      statTime: '用时', statBuilt: '生产单位', statDestroyed: '击毁目标',
+      selectedCount: '已选中 {n} 个单位',
+      hp: '耐久', dmg: '火力', rng: '射程', inc: '产能', queue: '队列',
+      buildingProg: '建造中',
+    },
+    en: {
+      subtitle: 'Tactical Mini-RTS',
+      credits: 'Credits', units: 'Units', time: 'Time',
+      mapBridges: 'Twin Bridges', mapBasin: 'Crater Basin', mapCrossroads: 'Crossroads',
+      diffEasy: 'AI: Easy', diffNormal: 'AI: Normal', diffHard: 'AI: Hard',
+      pause: 'Pause', resume: 'Resume', soundOn: 'SFX: On', soundOff: 'SFX: Off', restart: 'Restart',
+      noSelection: 'No Selection', commands: 'Commands / Build', playAgain: 'Play Again',
+      controlsHint: 'Left-click or drag-box to select · Right-click to move/attack/build extractor · Q Attack-Move · E Stop · WASD or minimap to pan · Wheel to zoom',
+      attackMove: 'Attack-Move', attackMoveDesc: 'Engage enemies on route',
+      stop: 'Stop', stopDesc: 'Halt current order',
+      upgrade: 'Upgrade Mk.II', upgradeDesc: 'Double output to +$28/s',
+      upgraded: 'Maxed Mk.II',
+      rallyHint: 'Right-click map to set rally',
+      placeMode: 'Left-click to place: {name} (Right-click or Esc to cancel)',
+      attackMoveMode: 'Left-click destination for Attack-Move (Right-click or Esc to cancel)',
+      needPool: 'Extractors must be placed on a resource pool',
+      blockedSpot: 'Blocked terrain — cannot build here',
+      noCredits: 'Insufficient credits',
+      victoryKicker: 'MISSION COMPLETE', victoryTitle: 'Victory', victoryDesc: 'Enemy Command Center neutralized.',
+      defeatKicker: 'COMMAND LOST', defeatTitle: 'Defeat', defeatDesc: 'Your Command Center was destroyed.',
+      statTime: 'Duration', statBuilt: 'Units Built', statDestroyed: 'Destroyed',
+      selectedCount: '{n} units selected',
+      hp: 'HP', dmg: 'DMG', rng: 'RNG', inc: 'Income', queue: 'Queue',
+      buildingProg: 'Building',
+    },
+  },
+};

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Rustline RTS · Tactical Mini-RTS</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hud-top">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-title">RUSTLINE</span>
+      <span class="brand-sub" data-i18n="subtitle">微型即时战略</span>
+    </div>
+
+    <div class="resources-bar">
+      <div class="res-pill credits">
+        <span class="res-label" data-i18n="credits">资金</span>
+        <strong id="res-credits">$620</strong>
+        <span id="res-income" class="res-rate">+$8/s</span>
+      </div>
+      <div class="res-pill">
+        <span class="res-label" data-i18n="units">部队</span>
+        <strong id="res-units">2</strong>
+      </div>
+      <div class="res-pill">
+        <span class="res-label" data-i18n="time">时间</span>
+        <strong id="res-time">00:00</strong>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <select id="map-select" class="hud-select" title="Map">
+        <option value="bridges" data-i18n="mapBridges">双桥对峙</option>
+        <option value="basin" data-i18n="mapBasin">矿坑盆地</option>
+        <option value="crossroads" data-i18n="mapCrossroads">十字要道</option>
+      </select>
+      <select id="diff-select" class="hud-select" title="AI Difficulty">
+        <option value="easy" data-i18n="diffEasy">AI: 简单</option>
+        <option value="normal" selected data-i18n="diffNormal">AI: 标准</option>
+        <option value="hard" data-i18n="diffHard">AI: 困难</option>
+      </select>
+      <button id="btn-speed" class="hud-btn" type="button" title="Game Speed">1× </button>
+      <button id="btn-pause" class="hud-btn" type="button" data-i18n="pause">暂停</button>
+      <button id="btn-sound" class="hud-btn" type="button" data-i18n="soundOn">音效: 开</button>
+      <button id="btn-lang" class="hud-btn" type="button">EN</button>
+      <button id="btn-restart" class="hud-btn accent" type="button" data-i18n="restart">重开</button>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <canvas id="game-canvas"></canvas>
+
+    <div id="mode-banner" class="mode-banner hidden"></div>
+    <div id="toast" class="toast hidden"></div>
+
+    <div id="overlay" class="overlay hidden">
+      <div class="overlay-card">
+        <div id="overlay-kicker" class="overlay-kicker">MISSION COMPLETE</div>
+        <h2 id="overlay-title">胜利</h2>
+        <p id="overlay-desc">敌方指挥中心已摧毁。</p>
+        <div id="overlay-stats" class="overlay-stats"></div>
+        <div class="overlay-actions">
+          <button id="overlay-restart" class="hud-btn accent lg" type="button" data-i18n="playAgain">再来一局</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="hud-bottom">
+      <div class="panel minimap-panel">
+        <canvas id="minimap-canvas" width="210" height="140"></canvas>
+      </div>
+
+      <div class="panel selection-panel">
+        <div id="selection-header" class="panel-title" data-i18n="noSelection">未选中单位</div>
+        <div id="selection-body" class="selection-body">
+          <p class="hint-text" data-i18n="controlsHint">左键点选或框选单位 · 右键移动/攻击/造矿 · Q 攻击移动 · E 停止 · WASD 或拖拽小地图平移视野 · 滚轮缩放</p>
+        </div>
+      </div>
+
+      <div class="panel command-panel">
+        <div class="panel-title">
+          <span data-i18n="commands">指令 / 建造</span>
+          <span id="command-sub" class="panel-sub"></span>
+        </div>
+        <div id="command-grid" class="command-grid"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/maps.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
